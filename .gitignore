@@ -1,0 +1,12 @@
+# macOS 系统文件
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# Claude 插件交付包
+dist/
