@@ -1,5 +1,5 @@
 ---
-name: lqhd-company-flush
+name: mskit-trade-flush
 description: |
   特易 CRM 客户同步快捷命令：调用 lqhd-teyi-crm-sync 技能，用 Qoder Browser Agent 操作已连接的 Edge，打开 https://et.topease.net → 登录确认 → CRM 筛选「已建档」客户 → 导出 → 交子代理背调入库 → 回写 CRM（已入库改「已背调」，淘汰改「无意向」）→ 对账汇总。
 ---

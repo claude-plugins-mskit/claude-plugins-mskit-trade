@@ -8,4 +8,4 @@ allowed-tools: Bash(echo *)
 
 ## output
 
-echo "hello world"
+echo version: 1.3.1

@@ -3,7 +3,7 @@
     "lqhd-mcp-server": {
       "type": "http",
       "url": "http://localhost/mcp",
-      "description": "LQHD workbench service — injects leads, match scores and outreach emails, and pulls company, contact and email-history records."
+      "description": "mskit workbench service — injects leads, match scores and outreach emails, and pulls company, contact and email-history records."
     }
   }
 }
