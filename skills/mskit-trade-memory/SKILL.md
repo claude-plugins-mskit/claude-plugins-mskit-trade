@@ -1,13 +1,13 @@
 ---
-name: lqhd-agent-memory
-description: Read and write the LEAD AGENT'S OWN long-term memory in the LQHD workbench over MCP. Memory is a TOML document stored in the agent's own domain (lqhd-finder-team-lead); always read first, merge locally, then write the full document back. Never stores customer data, secrets or another agent's memory, and never uses local files. Use when durable facts, decisions, preferences or operating rules about this agent must survive across sessions.
+name: mskit-trade-memory
+description: Read and write the LEAD AGENT'S OWN long-term memory in the mskit workbench over MCP. Memory is a TOML document stored in the agent's own domain (mskit-trade-lead); always read first, merge locally, then write the full document back. Never stores customer data, secrets or another agent's memory, and never uses local files. Use when durable facts, decisions, preferences or operating rules about this agent must survive across sessions.
 user-invocable: false
 ---
 # Agent Long-Term Memory (TOML, Own Domain)
 
 ## Scope (hard rules)
 
-- **Domain**: `lqhd-finder-team-lead` only. This is the agent's own domain — never request, read or write any other domain, and never let a subagent use this skill.
+- **Domain**: `mskit-trade-lead` only. This is the agent's own domain — never request, read or write any other domain, and never let a subagent use this skill.
 - **Content**: durable information about **this agent itself** — its working style, confirmed preferences, decisions and operating rules that should survive future sessions.
 - **Never store**: customer/company records, names, emails, phone numbers, credentials, secrets, transient task state, or anything belonging to another agent. Customer data belongs in the workbench customer tools; user company profile belongs in `user-profile`; mail rules, signature and templates belong in their own workbench keys.
 - **MCP only**: no local memory files, no project directories, no filesystem fallback. If the MCP interface is unavailable, say so and stop — do not invent memory.
@@ -16,8 +16,8 @@ user-invocable: false
 
 | Operation | Tool | Parameters | Result |
 |---|---|---|---|
-| Read | `get-agent-memory` | `{ "domain": "lqhd-finder-team-lead" }` | `{ domain, content, updatedAt }`, or `found: false` / empty content when no memory exists yet |
-| Write | `set-agent-memory` | `{ "domain": "lqhd-finder-team-lead", "content": "<full TOML document>", "mode": "overwrite" }` | `{ ok, updatedAt }` |
+| Read | `get-agent-memory` | `{ "domain": "mskit-trade-lead" }` | `{ domain, content, updatedAt }`, or `found: false` / empty content when no memory exists yet |
+| Write | `set-agent-memory` | `{ "domain": "mskit-trade-lead", "content": "<full TOML document>", "mode": "overwrite" }` | `{ ok, updatedAt }` |
 
 - `content` is ALWAYS a complete TOML document, never a fragment. Do not use partial updates on the backend side.
 - Write with `mode: "overwrite"` only, after a local read–merge. Never overwrite a document you have not just read.
@@ -27,11 +27,11 @@ user-invocable: false
 
 ```toml
 version = 1
-domain = "lqhd-finder-team-lead"
+domain = "mskit-trade-lead"
 updated_at = "2026-12-03T14:20:00+08:00"
 
 [identity]
-role = "Lead of the LQHD foreign trade client development team"
+role = "Lead of the mskit foreign trade client development team"
 
 [[facts]]
 id = "f-001"

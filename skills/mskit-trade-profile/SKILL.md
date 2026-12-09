@@ -1,6 +1,6 @@
 ---
-name: lqhd-user-profile
-description: Build a structured profile of the USER'S OWN company (the seller/supplier) from the user's prompt, company introduction, product catalog and official website, and save it ONLY to the LQHD workbench AppData key user-profile via the upsert-app-data MCP tool. Never creates a local profile/ directory or profile/profile.md. Use when the user wants to generate or complete their own company profile.
+name: mskit-trade-profile
+description: Build a structured profile of the USER'S OWN company (the seller/supplier) from the user's prompt, company introduction, product catalog and official website, and save it ONLY to the mskit workbench AppData key user-profile via the upsert-app-data MCP tool. Never creates a local profile/ directory or profile/profile.md. Use when the user wants to generate or complete their own company profile.
 user-invocable: false
 ---
 
@@ -8,7 +8,7 @@ user-invocable: false
 
 Based on materials provided by the user — such as prompts, company introduction, product catalog, and official website — generate a structured company profile for **the user's own company (our side / the supplier)**. This profile is used for subsequent customer development: it lets lead discovery, outreach email writing, customer background investigation, and other stages clearly understand "who we are, what we sell, where our strengths lie, and whom we are looking for."
 
-> Note: This skill generates a profile of **the user's own company**, not a profile of an overseas buyer/customer. Buyer profiles are handled by `lqhd-customer-report` and team analysis.
+> Note: This skill generates a profile of **the user's own company**, not a profile of an overseas buyer/customer. Buyer profiles are handled by `mskit-trade-report` and team analysis.
 
 ## When to Use
 

@@ -1,6 +1,6 @@
 # 单个客户背调报告模板（公司报告）
 
-用途：生成并归档**一个海外买家/客户**的背景调查报告。由技能 `lqhd-customer-report` 加载，也可由 `lqhd-report-agent` 在逐个背调时使用。
+用途：生成并归档**一个海外买家/客户**的背景调查报告。由技能 `mskit-trade-report` 加载，也可由 `mskit-trade-report-agent` 在逐个背调时使用。
 
 ## 使用前必读
 

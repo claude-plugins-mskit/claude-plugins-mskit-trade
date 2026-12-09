@@ -1,5 +1,5 @@
 ---
-name: lqhd-customer-search
+name: mskit-trade-search
 description: Search and discover potential overseas trade customers by industry, target market, company size and purchasing behavior. Build structured, deduplicated and tiered buyer lead lists. Use when the user asks to find, source or expand overseas customer or buyer leads.
 user-invocable: false
 ---
@@ -12,7 +12,7 @@ Systematically discover potential overseas buyers by industry, target market, an
 
 Before doing any work in this skill, verify the user's own company profile **only via the workbench MCP**: call `get-app-data` with `key: "user-profile"`, `raw: true`. There is no local file fallback — never read, create or write `<working directory>/profile/` or `profile/profile.md`. Valid = real company identity and products are present; missing, empty, or an unfilled template skeleton is **not** valid.
 
-- **If MCP is unavailable, the key is absent, or the profile is invalid: refuse to work.** Do not source leads, score customers, draft/send emails, ingest data, sync CRM, or produce any deliverable. Return only a short refusal ("拒绝工作：工作台没有有效的用户画像（AppData user-profile）。请提供企业简介 / 产品目录 / 官网资料，我会通过 MCP 写入画像后继续。"). The only permitted action is to ask for company materials so the Lead can run `lqhd-user-profile`; never auto-generate a profile from nothing.
+- **If MCP is unavailable, the key is absent, or the profile is invalid: refuse to work.** Do not source leads, score customers, draft/send emails, ingest data, sync CRM, or produce any deliverable. Return only a short refusal ("拒绝工作：工作台没有有效的用户画像（AppData user-profile）。请提供企业简介 / 产品目录 / 官网资料，我会通过 MCP 写入画像后继续。"). The only permitted action is to ask for company materials so the Lead can run `mskit-trade-profile`; never auto-generate a profile from nothing.
 - Only after a valid profile exists in AppData may this skill proceed. This gate overrides the rest of this skill.
 
 ## When to Use
@@ -70,6 +70,6 @@ Attached: notes on search criteria, quantity and tier distribution, and data lim
 
 | Template | File | Use when |
 |----------|------|----------|
-| Country search report（按国家搜索的报告） | `references/country-lead-report-template.md` | Multiple leads are aggregated into one country search report; output to `<CC>/search-list/LQHD_<CC>_Lead_Report_<YYYY-MM-DD>.md`, with the 17-column CSV-ready table in section 8 for workbench ingestion |
+| Country search report（按国家搜索的报告） | `references/country-lead-report-template.md` | Multiple leads are aggregated into one country search report; output to `<CC>/search-list/MSKIT_<CC>_Lead_Report_<YYYY-MM-DD>.md`, with the 17-column CSV-ready table in section 8 for workbench ingestion |
 
-Load `references/country-lead-report-template.md` in full instead of reconstructing a country report structure from memory. The template is also loaded by `lqhd-report-agent` when it produces regional intelligence reports.
+Load `references/country-lead-report-template.md` in full instead of reconstructing a country report structure from memory. The template is also loaded by `mskit-trade-report-agent` when it produces regional intelligence reports.

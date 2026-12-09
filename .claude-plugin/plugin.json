@@ -1,23 +1,22 @@
 {
   "name": "mskit-trade",
-  "description": "Claude-plugin build of the LQHD foreign trade customer development team, migrated from lqhd-qoder v1.1.0: eight specialist subagents and nine skills covering company profiling, overseas buyer sourcing, background checks, Teyi company/contact list and CRM processing, workbench ingestion via MCP, outreach emails, bounce governance, follow-up cadence and client/regional reports.",
-  "version": "1.3.1",
+  "description": "Claude-plugin build of the mskit foreign trade customer development team: eight specialist subagents and nine skills covering company profiling, overseas buyer sourcing, background checks, Teyi company/contact list and CRM processing, workbench ingestion via MCP, outreach emails, bounce governance, follow-up cadence and client/regional reports.",
+  "version": "2.0.0",
   "author": {
     "name": "M&Store",
-    "url": "https://github.com/claude-plugins-mstore"
+    "url": "https://github.com/claude-plugins-mskit"
   },
   "license": "MIT",
   "icon": "./assets/icon.png",
   "keywords": ["mskit", "trade", "foreign trade", "customer development", "CRM", "outreach", "follow-up"],
       "agents": [
-        "./agents/lqhd-finder-team-lead.md",
-        "./agents/lqhd-flush-agent.md",
-        "./agents/lqhd-followup-agent.md",
-        "./agents/lqhd-mail-agent.md",
-        "./agents/lqhd-report-agent.md",
-        "./agents/lqhd-teyi-company-list-agent.md",
-        "./agents/lqhd-teyi-contact-list-agent.md",
-        "./agents/lqhd-workbench-agent.md"
+        "./agents/mskit-trade-scout-agent.md",
+        "./agents/mskit-trade-followup-agent.md",
+        "./agents/mskit-trade-mail-agent.md",
+        "./agents/mskit-trade-report-agent.md",
+        "./agents/mskit-trade-company-agent.md",
+        "./agents/mskit-trade-contact-agent.md",
+        "./agents/mskit-trade-workbench-agent.md"
     ],
   "mcpServers": "./.mcp.json"
 }

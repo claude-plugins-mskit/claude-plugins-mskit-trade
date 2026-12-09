@@ -1,18 +1,18 @@
 ---
-name: lqhd-teyi-crm-sync
-description: Sync the Teyi CRM (https://et.topease.net) with the LQHD customer development loop using Qoder's Browser Agent. Operates the user's Microsoft Edge (connected browser with preserved login state) to open the site, enter the CRM, filter customers whose status is 已建档 (profiled), export them, hand the exported list to specialist subagents for background checks and workbench ingestion, then write results back in the CRM — status 已背调 for ingested customers and the 淘汰 label 无意向 for rejected ones. Use when the user asks to pull/export 已建档 customers from the Teyi CRM, background-check CRM customers, or sync CRM statuses (已背调 / 无意向) after processing.
+name: mskit-trade-crm
+description: Sync the Teyi CRM (https://et.topease.net) with the mskit customer development loop using Qoder's Browser Agent. Operates the user's Microsoft Edge (connected browser with preserved login state) to open the site, enter the CRM, filter customers whose status is 已建档 (profiled), export them, hand the exported list to specialist subagents for background checks and workbench ingestion, then write results back in the CRM — status 已背调 for ingested customers and the 淘汰 label 无意向 for rejected ones. Use when the user asks to pull/export 已建档 customers from the Teyi CRM, background-check CRM customers, or sync CRM statuses (已背调 / 无意向) after processing.
 user-invocable: false
 ---
 
 # Teyi CRM Sync: Export 已建档 Customers → Background Check → Write Back Statuses
 
-Own the **browser side** of the customer development loop: pull what is already in the Teyi CRM, push it through the existing investigation pipeline, and record the outcome back in the CRM. All browser work is done through **Qoder's Browser Agent** (浏览器智能体) operating the user's connected Microsoft Edge — never by launching a separate automated browser. Background checks and MCP ingestion are NOT done here; they belong to the specialist subagents (`lqhd-teyi-company-list-agent`, skills `lqhd-customer-report` + `lqhd-mcp-server`). Your deliverable is a synchronized CRM: processed customers marked 已背调, rejected customers moved to the 淘汰 label 无意向.
+Own the **browser side** of the customer development loop: pull what is already in the Teyi CRM, push it through the existing investigation pipeline, and record the outcome back in the CRM. All browser work is done through **Qoder's Browser Agent** (浏览器智能体) operating the user's connected Microsoft Edge — never by launching a separate automated browser. Background checks and MCP ingestion are NOT done here; they belong to the specialist subagents (`mskit-trade-company-agent`, skills `mskit-trade-report` + `mskit-mcp-server`). Your deliverable is a synchronized CRM: processed customers marked 已背调, rejected customers moved to the 淘汰 label 无意向.
 
 ## Profile Gate (hard gate)
 
 Before doing any work in this skill, verify the user's own company profile **only via the workbench MCP**: call `get-app-data` with `key: "user-profile"`, `raw: true`. There is no local file fallback — never read, create or write `<working directory>/profile/` or `profile/profile.md`. Valid = real company identity and products are present; missing, empty, or an unfilled template skeleton is **not** valid.
 
-- **If MCP is unavailable, the key is absent, or the profile is invalid: refuse to work.** Do not source leads, score customers, draft/send emails, ingest data, sync CRM, or produce any deliverable. Return only a short refusal ("拒绝工作：工作台没有有效的用户画像（AppData user-profile）。请提供企业简介 / 产品目录 / 官网资料，我会通过 MCP 写入画像后继续。"). The only permitted action is to ask for company materials so the Lead can run `lqhd-user-profile`; never auto-generate a profile from nothing.
+- **If MCP is unavailable, the key is absent, or the profile is invalid: refuse to work.** Do not source leads, score customers, draft/send emails, ingest data, sync CRM, or produce any deliverable. Return only a short refusal ("拒绝工作：工作台没有有效的用户画像（AppData user-profile）。请提供企业简介 / 产品目录 / 官网资料，我会通过 MCP 写入画像后继续。"). The only permitted action is to ask for company materials so the Lead can run `mskit-trade-profile`; never auto-generate a profile from nothing.
 - Only after a valid profile exists in AppData may this skill proceed. This gate overrides the rest of this skill.
 
 ## Hard Rules
@@ -43,7 +43,7 @@ Phase 3  Export, locate the downloaded xlsx, copy to <cwd>/teyi-exports/
    ↓
 Phase 4  Parse the export (openpyxl/pandas), dedup, build the worklist
    ↓
-Phase 5  Specialist subagents: background check per company → fit notification → ingest into lqhd-mcp-server
+Phase 5  Specialist subagents: background check per company → fit notification → ingest into mskit-mcp-server
    ↓
 Phase 6  Split outcome → show plan → user confirms → Browser Agent writes back:
          ingested → status 已背调 ; rejected → 淘汰 with label 无意向
@@ -86,7 +86,7 @@ Parse the xlsx with Python (`openpyxl` / `pandas`). Expected Teyi-style columns:
 
 ## Phase 5 — Specialist Processing (do not do this yourself)
 
-Dispatch `lqhd-teyi-company-list-agent` (or run the `lqhd-customer-report` skill + MCP ingestion per the orchestrator SOP) with the worklist. For each company the specialist produces:
+Dispatch `mskit-trade-company-agent` (or run the `mskit-trade-report` skill + MCP ingestion per the orchestrator SOP) with the worklist. For each company the specialist produces:
 
 1. a customer report archived under `<country>/` and registered in `<country>/companies.json` (one registry per country)
 2. a fit notification (qualified / partially / not qualified + match score 0–100 + risks)

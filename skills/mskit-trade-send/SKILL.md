@@ -1,20 +1,20 @@
 ---
-name: lqhd-mail-delivery
-description: Send foreign trade outreach emails and handle follow-up through the LQHD workbench MCP tools only (send-email, get-mail-conversations, query-emails, mark-email). SMTP/IMAP settings live in workbench AppData smtp-settings; never read or create a local config/ directory. Use when the user wants to actually send emails, pre-check a send, or check/analyze bounces and replies.
+name: mskit-trade-send
+description: Send foreign trade outreach emails and handle follow-up through the mskit workbench MCP tools only (send-email, get-mail-conversations, query-emails, mark-email). SMTP/IMAP settings live in workbench AppData smtp-settings; never read or create a local config/ directory. Use when the user wants to actually send emails, pre-check a send, or check/analyze bounces and replies.
 user-invocable: false
 ---
 
 # Email Sending and Follow-up (MCP-only)
 
-Responsible for actually sending foreign trade outreach emails, pre-send checks, post-send reply/bounce follow-up, and bounce cause analysis. It works together with `lqhd-mail-agent` (which only writes outreach emails): first write the email with mail-agent, then send it with this skill.
+Responsible for actually sending foreign trade outreach emails, pre-send checks, post-send reply/bounce follow-up, and bounce cause analysis. It works together with `mskit-trade-mail-agent` (which only writes outreach emails): first write the email with mail-agent, then send it with this skill.
 
-> Golden rule: **all mail operations go through the LQHD workbench MCP (`lqhd-mcp-server`)**. SMTP credentials are stored in the workbench AppData key `smtp-settings`, configured in the workbench settings page. The plugin must never read, write or auto-create `config/`, `config/mail.json`, or any local mail file — this applies to new projects too. Hardcoding mailboxes, authorization codes, or server addresses is prohibited.
+> Golden rule: **all mail operations go through the mskit workbench MCP (`mskit-mcp-server`)**. SMTP credentials are stored in the workbench AppData key `smtp-settings`, configured in the workbench settings page. The plugin must never read, write or auto-create `config/`, `config/mail.json`, or any local mail file — this applies to new projects too. Hardcoding mailboxes, authorization codes, or server addresses is prohibited.
 
 ## Profile Gate (hard gate)
 
 Before doing any work in this skill, verify the user's own company profile **only via the workbench MCP**: call `get-app-data` with `key: "user-profile"`, `raw: true`. There is no local file fallback — never read, create or write `<working directory>/profile/` or `profile/profile.md`. Valid = real company identity and products are present; missing, empty, or an unfilled template skeleton is **not** valid.
 
-- **If MCP is unavailable, the key is absent, or the profile is invalid: refuse to work.** Do not source leads, score customers, draft/send emails, ingest data, sync CRM, or produce any deliverable. Return only a short refusal ("拒绝工作：工作台没有有效的用户画像（AppData user-profile）。请提供企业简介 / 产品目录 / 官网资料，我会通过 MCP 写入画像后继续。"). The only permitted action is to ask for company materials so the Lead can run `lqhd-user-profile`; never auto-generate a profile from nothing.
+- **If MCP is unavailable, the key is absent, or the profile is invalid: refuse to work.** Do not source leads, score customers, draft/send emails, ingest data, sync CRM, or produce any deliverable. Return only a short refusal ("拒绝工作：工作台没有有效的用户画像（AppData user-profile）。请提供企业简介 / 产品目录 / 官网资料，我会通过 MCP 写入画像后继续。"). The only permitted action is to ask for company materials so the Lead can run `mskit-trade-profile`; never auto-generate a profile from nothing.
 - Only after a valid profile exists in AppData may this skill proceed. This gate overrides the rest of this skill.
 
 ## Ingest-before-Send (hard gate)

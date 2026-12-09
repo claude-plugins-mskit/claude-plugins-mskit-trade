@@ -1,5 +1,5 @@
 ---
-name: lqhd-customer-report
+name: mskit-trade-report
 description: Produce an individual customer report for potential overseas trade customers. Verify company legitimacy, business status, product fit and market reputation from public sources, flag risks, and save the structured report under <country>/<company>公司报告.md in the project root. Use when the user asks to check, verify or investigate a foreign buyer or customer before outreach, or when an individual customer report needs to be generated.
 user-invocable: false
 ---
@@ -12,7 +12,7 @@ Conduct background investigations on potential overseas trade customers, verifyi
 
 Before doing any work in this skill, verify the user's own company profile **only via the workbench MCP**: call `get-app-data` with `key: "user-profile"`, `raw: true`. There is no local file fallback — never read, create or write `<working directory>/profile/` or `profile/profile.md`. Valid = real company identity and products are present; missing, empty, or an unfilled template skeleton is **not** valid.
 
-- **If MCP is unavailable, the key is absent, or the profile is invalid: refuse to work.** Do not source leads, score customers, draft/send emails, ingest data, sync CRM, or produce any deliverable. Return only a short refusal ("拒绝工作：工作台没有有效的用户画像（AppData user-profile）。请提供企业简介 / 产品目录 / 官网资料，我会通过 MCP 写入画像后继续。"). The only permitted action is to ask for company materials so the Lead can run `lqhd-user-profile`; never auto-generate a profile from nothing.
+- **If MCP is unavailable, the key is absent, or the profile is invalid: refuse to work.** Do not source leads, score customers, draft/send emails, ingest data, sync CRM, or produce any deliverable. Return only a short refusal ("拒绝工作：工作台没有有效的用户画像（AppData user-profile）。请提供企业简介 / 产品目录 / 官网资料，我会通过 MCP 写入画像后继续。"). The only permitted action is to ask for company materials so the Lead can run `mskit-trade-profile`; never auto-generate a profile from nothing.
 - Only after a valid profile exists in AppData may this skill proceed. This gate overrides the rest of this skill.
 
 ## When to Use
@@ -49,7 +49,7 @@ All company background reports use one unified archiving convention under the **
   - `<公司名>公司报告.md` uses the company's real name, e.g. `US/Altius Manufacturing公司报告.md`; strip filesystem-hostile characters (`/ \ : * ? " < > |`) from the name
 - If the `<国家>/` directory does not exist, create it before writing; this directory also holds that country's `companies.json` registry and `search-list/` subfolder
 - Each report corresponds to one customer; when the same customer is investigated again, overwrite to keep the latest version — if the user wants history preserved, suffix the filename with the date (`...公司报告-2026-11-27.md`)
-- This is a background report for an **individual customer**; the country search report (aggregated lead intelligence) goes to `<CC>/search-list/LQHD_<CC>_Lead_Report_<YYYY-MM-DD>.md` and is handled by `lqhd-customer-search` / `lqhd-report-agent` — the two are different
+- This is a background report for an **individual customer**; the country search report (aggregated lead intelligence) goes to `<CC>/search-list/MSKIT_<CC>_Lead_Report_<YYYY-MM-DD>.md` and is handled by `mskit-trade-search` / `mskit-trade-report-agent` — the two are different
 
 ## Output Template
 
@@ -68,4 +68,4 @@ Load `references/company-background-report-template.md` and fill it in verbatim;
 |----------|------|----------|
 | Individual customer background report（背调报告） | `references/company-background-report-template.md` | A single buyer is investigated; output to `<CC>/<公司名>公司报告.md` |
 
-Always load the matching template from `references/` rather than reconstructing the report structure from memory. Country / regional lead reports（地区报告）are handled by `lqhd-customer-search`, with their template at `../lqhd-customer-search/references/country-lead-report-template.md`; `lqhd-report-agent` loads that template for regional intelligence reports.
+Always load the matching template from `references/` rather than reconstructing the report structure from memory. Country / regional lead reports（地区报告）are handled by `mskit-trade-search`, with their template at `../mskit-trade-search/references/country-lead-report-template.md`; `mskit-trade-report-agent` loads that template for regional intelligence reports.

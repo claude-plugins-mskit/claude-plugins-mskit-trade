@@ -1,12 +1,12 @@
 ---
-name: lqhd-workbench-sync
-description: Ingest client development results into the LQHD workbench (lqhd-mcp-server) with idempotency and data-quality guarantees. Covers country/client report ingestion, state and coordinate enrichment, new-country setup (config, boundaries, region names, ports) and read-only database audits. Use when the user asks to insert/upload/ingest reports or leads into the workbench, set up a new country, fix state/coordinates, or audit/check workbench data quality.
+name: mskit-trade-workbench
+description: Ingest client development results into the mskit workbench (mskit-mcp-server) with idempotency and data-quality guarantees. Covers country/client report ingestion, state and coordinate enrichment, new-country setup (config, boundaries, region names, ports) and read-only database audits. Use when the user asks to insert/upload/ingest reports or leads into the workbench, set up a new country, fix state/coordinates, or audit/check workbench data quality.
 user-invocable: false
 ---
 
 # Workbench Data Sync & Quality
 
-Responsible for the **data side** of the LQHD client development loop: ingesting leads, scores and reports into the workbench (`lqhd-mcp-server`), enriching them (state, coordinates), setting up new countries end-to-end, and running read-only audits to guarantee data quality. It works together with `lqhd-report-agent` (which produces the reports) and `lqhd-mail-delivery` (which handles the sending side); this skill never sends emails.
+Responsible for the **data side** of the mskit client development loop: ingesting leads, scores and reports into the workbench (`mskit-mcp-server`), enriching them (state, coordinates), setting up new countries end-to-end, and running read-only audits to guarantee data quality. It works together with `mskit-trade-report-agent` (which produces the reports) and `mskit-trade-send` (which handles the sending side); this skill never sends emails.
 
 > Golden rules: **idempotency first** (re-running an ingestion must never create duplicates), **honest reporting** (a failed insert/pull is reported as a failure, never fabricated), and **write through MCP tools** (do not hand-write SQL or one-off scripts when a tool exists).
 
@@ -14,12 +14,12 @@ Responsible for the **data side** of the LQHD client development loop: ingesting
 
 Before doing any work in this skill, verify the user's own company profile **only via the workbench MCP**: call `get-app-data` with `key: "user-profile"`, `raw: true`. There is no local file fallback — never read, create or write `<working directory>/profile/` or `profile/profile.md`. Valid = real company identity and products are present; missing, empty, or an unfilled template skeleton is **not** valid.
 
-- **If MCP is unavailable, the key is absent, or the profile is invalid: refuse to work.** Do not source leads, score customers, draft/send emails, ingest data, sync CRM, or produce any deliverable. Return only a short refusal ("拒绝工作：工作台没有有效的用户画像（AppData user-profile）。请提供企业简介 / 产品目录 / 官网资料，我会通过 MCP 写入画像后继续。"). The only permitted action is to ask for company materials so the Lead can run `lqhd-user-profile`; never auto-generate a profile from nothing.
+- **If MCP is unavailable, the key is absent, or the profile is invalid: refuse to work.** Do not source leads, score customers, draft/send emails, ingest data, sync CRM, or produce any deliverable. Return only a short refusal ("拒绝工作：工作台没有有效的用户画像（AppData user-profile）。请提供企业简介 / 产品目录 / 官网资料，我会通过 MCP 写入画像后继续。"). The only permitted action is to ask for company materials so the Lead can run `mskit-trade-profile`; never auto-generate a profile from nothing.
 - Only after a valid profile exists in AppData may this skill proceed. This gate overrides the rest of this skill.
 
 ## 1. Know the Workbench Toolset
 
-`lqhd-mcp-server` exposes ~21 tools. Identify exact names from the runtime schema; by purpose they are:
+`mskit-mcp-server` exposes ~21 tools. Identify exact names from the runtime schema; by purpose they are:
 
 | Purpose | Tools (runtime names may differ slightly) |
 |---------|-------------------------------------------|
@@ -31,7 +31,7 @@ Before doing any work in this skill, verify the user's own company profile **onl
 
 Key contracts:
 
-- **Customer external key**: `indexCode` (format LQHD-xxxx). Customer reference parameters accept the index code or numeric ID.
+- **Customer external key**: `indexCode` (a short external code). Customer reference parameters accept the index code or numeric ID.
 - **Idempotency key**: normalized company name (`companyKey`, uppercase + Unicode alphanumeric). Re-ingesting the same company updates instead of duplicating.
 - `Country.reportDate` is a **String** ('YYYY-MM-DD'), not a datetime.
 
@@ -84,7 +84,7 @@ Run the audit tool (e.g. `audit-database`) after ingestion and report findings h
 ## 6. Email Records (Registration Only)
 
 - Register sends with the mark-email tool: it records `EmailRecord` (unique per customer + stage + recipient), writes back the server `messageId`, can flip status to BOUNCED (with the SMTP reason in `note`), and automatically advances a customer's `devStatus` from NEW to CONTACTED.
-- Never fabricate a send. If a send is requested, hand over to `lqhd-mail-delivery` (`send-email` dryRun → `send-email` → MCP conversation/bounce check), then register here.
+- Never fabricate a send. If a send is requested, hand over to `mskit-trade-send` (`send-email` dryRun → `send-email` → MCP conversation/bounce check), then register here.
 
 ## 7. Reading Outreach Conversations (Cached)
 

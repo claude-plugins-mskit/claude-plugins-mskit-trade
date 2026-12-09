@@ -1,12 +1,12 @@
 ---
-name: lqhd-outreach-hygiene
+name: mskit-trade-hygiene
 description: Outreach data hygiene for foreign trade email campaigns — recipient filtering rules, MCP send-email dryRun pre-send checks without sending, post-send bounce scanning and status sync (EmailRecord BOUNCED + contact verification) via workbench MCP, and sent-mail verification via cached conversation reads. Never uses local config/ or direct SMTP/IMAP. Use when the user asks to check email validity, pre-check a send, scan/handle bounces, sync verification status, or decide who should (not) receive outreach.
 user-invocable: false
 ---
 
 # Outreach Hygiene: Verification, Bounce Governance & Recipient Filtering
 
-Owns the **quality and governance** of outreach data across its lifecycle: before sending (who may receive mail, duplicate checks), at send time (avoid duplicates), and after sending (bounce scanning, status sync). It complements `lqhd-mail-delivery` (which performs the actual MCP dryRun → send → follow-up cycle): this skill defines the rules and the bookkeeping; the delivery skill executes the transport.
+Owns the **quality and governance** of outreach data across its lifecycle: before sending (who may receive mail, duplicate checks), at send time (avoid duplicates), and after sending (bounce scanning, status sync). It complements `mskit-trade-send` (which performs the actual MCP dryRun → send → follow-up cycle): this skill defines the rules and the bookkeeping; the delivery skill executes the transport.
 
 > Golden rule: **a green "verified" flag from a data source is not proof an address exists** — only a real send/bounce outcome is proof. Every governance action must be recorded back into the workbench via MCP, not just reported; mail transport and settings are MCP-only, never a local `config/` directory.
 
@@ -14,7 +14,7 @@ Owns the **quality and governance** of outreach data across its lifecycle: befor
 
 Before doing any work in this skill, verify the user's own company profile **only via the workbench MCP**: call `get-app-data` with `key: "user-profile"`, `raw: true`. There is no local file fallback — never read, create or write `<working directory>/profile/` or `profile/profile.md`. Valid = real company identity and products are present; missing, empty, or an unfilled template skeleton is **not** valid.
 
-- **If MCP is unavailable, the key is absent, or the profile is invalid: refuse to work.** Do not source leads, score customers, draft/send emails, ingest data, sync CRM, or produce any deliverable. Return only a short refusal ("拒绝工作：工作台没有有效的用户画像（AppData user-profile）。请提供企业简介 / 产品目录 / 官网资料，我会通过 MCP 写入画像后继续。"). The only permitted action is to ask for company materials so the Lead can run `lqhd-user-profile`; never auto-generate a profile from nothing.
+- **If MCP is unavailable, the key is absent, or the profile is invalid: refuse to work.** Do not source leads, score customers, draft/send emails, ingest data, sync CRM, or produce any deliverable. Return only a short refusal ("拒绝工作：工作台没有有效的用户画像（AppData user-profile）。请提供企业简介 / 产品目录 / 官网资料，我会通过 MCP 写入画像后继续。"). The only permitted action is to ask for company materials so the Lead can run `mskit-trade-profile`; never auto-generate a profile from nothing.
 - Only after a valid profile exists in AppData may this skill proceed. This gate overrides the rest of this skill.
 
 ## 1. Recipient Filtering Rules (Who Never Gets Mail)
@@ -47,7 +47,7 @@ For candidate addresses of one campaign:
 2. For each bounce: identify the original recipient (from the conversation record or EmailRecord correlation), extract the reason, and sync two records back via MCP tools:
    - The corresponding **EmailRecord** → status `BOUNCED`, `note` carries the reason;
    - The corresponding **Contact.verification** → e.g. `Invalid (退信 550 5.1.1)`; later outreach skips it.
-3. Classify causes (nonexistent address / invalid domain / full mailbox / policy rejection / spam-flagged / temporary) and give a remedy per class — see the bounce code reference in `lqhd-mail-delivery/references/bounce-codes.md`.
+3. Classify causes (nonexistent address / invalid domain / full mailbox / policy rejection / spam-flagged / temporary) and give a remedy per class — see the bounce code reference in `mskit-trade-send/references/bounce-codes.md`.
 
 ## 4. Sent-Mail Verification (MCP conversation reads)
 

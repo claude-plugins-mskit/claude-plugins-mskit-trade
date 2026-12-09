@@ -1,5 +1,5 @@
 ---
-name: lqhd-version
+name: mskit-trade-version
 description: Display the version of this plguin
 allowed-tools: Bash(echo *)
 ---
@@ -8,4 +8,4 @@ allowed-tools: Bash(echo *)
 
 ## output
 
-echo version: 1.3.1
+echo version: 2.0.0

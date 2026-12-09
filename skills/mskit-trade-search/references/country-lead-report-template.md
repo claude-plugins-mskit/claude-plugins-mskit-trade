@@ -1,12 +1,12 @@
 # 地区（国家）客户开发情报报告模板
 
-用途：多个线索汇总成一份国家或地区报告，供阅读、入库和后续跟进。由 `lqhd-customer-search` 技能提供（线索检索的汇总产物），`lqhd-report-agent` 生成地区报告时同样加载本模板。
+用途：多个线索汇总成一份国家或地区报告，供阅读、入库和后续跟进。由 `mskit-trade-search` 技能提供（线索检索的汇总产物），`mskit-trade-report-agent` 生成地区报告时同样加载本模板。
 
 ## 使用前必读
 
 1. 先通过用户画像硬门槛（见 `SKILL.md`）；否则拒绝工作。
-2. 落盘路径：`<用户当前工作目录>/<CC>/search-list/LQHD_<CC>_Lead_Report_<YYYY-MM-DD>.md`（项目根下直接是国家目录，搜索报告统一放该国 `search-list/` 子目录）。文件名必须带日期；同一天多批次追加 `_batch2` / `_batch3` 后缀，**不要覆盖已有报告**。
-3. `<CC>` 为两位大写 ISO 国家码；多国混合报告用 `MULTI`，文件名形如 `LQHD_MULTI_Customer_Background_Report_<YYYY-MM-DD>.md`。
+2. 落盘路径：`<用户当前工作目录>/<CC>/search-list/MSKIT_<CC>_Lead_Report_<YYYY-MM-DD>.md`（项目根下直接是国家目录，搜索报告统一放该国 `search-list/` 子目录）。文件名必须带日期；同一天多批次追加 `_batch2` / `_batch3` 后缀，**不要覆盖已有报告**。
+3. `<CC>` 为两位大写 ISO 国家码；多国混合报告用 `MULTI`，文件名形如 `MSKIT_MULTI_Customer_Background_Report_<YYYY-MM-DD>.md`。
 3. 先做**后台查库剔除**：用 MCP `list-customers`（按国家分页拉全）或 `query-customers`（按公司名查），按工作台归一化公司名（大写、只留字母数字）比对；命中已在库的公司直接从名单剔除，不生成其公司报告、不发信、不重复入库。查库失败要如实说明并停止报告生成，不得假定「不在库」。本地 companies.json 只是报告文件的第二道去重，不能替代后台查库。
    - 地区报告本身可列出全部已发现线索；但如果要对其中公司生成单独公司报告，必须先按上述规则查库剔除已在库的。
 4. 第 8 节必须是独立的 CSV 代码块：17 列、无 `**` 加粗、字段含逗号时用双引号包裹。工作台入库优先读这张表；缺表时回退排名表容易把 `**` 带进公司名。
@@ -15,7 +15,7 @@
 
 ---
 
-# LQHD <<CC>> 客户开发情报报告 <<YYYY-MM-DD>>
+# mskit <<CC>> 客户开发情报报告 <<YYYY-MM-DD>>
 
 > 市场：<<CC - 国家名>> ｜ 生成日期：<<YYYY-MM-DD>> ｜ 检索区间：<<YYYY-MM-DD ~ YYYY-MM-DD>> ｜ 报告模式：<<聚焦市场 / 广域扫描>> ｜ 批次：<<1 / 2 / 3>>
 

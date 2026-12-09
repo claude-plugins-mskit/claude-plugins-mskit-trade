@@ -1,12 +1,12 @@
 ---
-name: lqhd-mail-template
-description: Generate a reusable foreign trade email template and save it to the LQHD workbench backend (AppData key email-templates) via the upsert-app-data MCP tool; read templates back via get-app-data. Use when the user wants to create, update, list or fetch an email template, outreach template, follow-up template or a reusable email skeleton for customer development.
+name: mskit-trade-template
+description: Generate a reusable foreign trade email template and save it to the mskit workbench backend (AppData key email-templates) via the upsert-app-data MCP tool; read templates back via get-app-data. Use when the user wants to create, update, list or fetch an email template, outreach template, follow-up template or a reusable email skeleton for customer development.
 user-invocable: false
 ---
 
 # Email Template Generation (Stored in the Workbench Backend)
 
-Based on the user's prompt, generate a **reusable foreign trade email template** and save it to the **LQHD workbench backend** (`AppData` key `email-templates`) via the MCP `upsert-app-data` tool. Unlike `lqhd-mail-agent` (which writes personalized outreach emails for specific customers), this skill produces a general-purpose template with placeholders that can be reused repeatedly.
+Based on the user's prompt, generate a **reusable foreign trade email template** and save it to the **mskit workbench backend** (`AppData` key `email-templates`) via the MCP `upsert-app-data` tool. Unlike `mskit-trade-mail-agent` (which writes personalized outreach emails for specific customers), this skill produces a general-purpose template with placeholders that can be reused repeatedly.
 
 > Storage rule: **templates live in the workbench AppData and every read/write goes through MCP** (`get-app-data` / `upsert-app-data`, key `email-templates`). There is no local template file and no `config/` directory — never read, create or write one, including in new projects.
 
@@ -14,7 +14,7 @@ Based on the user's prompt, generate a **reusable foreign trade email template**
 
 Before doing any work in this skill, verify the user's own company profile **only via the workbench MCP**: call `get-app-data` with `key: "user-profile"`, `raw: true`. There is no local file fallback — never read, create or write `<working directory>/profile/` or `profile/profile.md`. Valid = real company identity and products are present; missing, empty, or an unfilled template skeleton is **not** valid.
 
-- **If MCP is unavailable, the key is absent, or the profile is invalid: refuse to work.** Do not source leads, score customers, draft/send emails, ingest data, sync CRM, or produce any deliverable. Return only a short refusal ("拒绝工作：工作台没有有效的用户画像（AppData user-profile）。请提供企业简介 / 产品目录 / 官网资料，我会通过 MCP 写入画像后继续。"). The only permitted action is to ask for company materials so the Lead can run `lqhd-user-profile`; never auto-generate a profile from nothing.
+- **If MCP is unavailable, the key is absent, or the profile is invalid: refuse to work.** Do not source leads, score customers, draft/send emails, ingest data, sync CRM, or produce any deliverable. Return only a short refusal ("拒绝工作：工作台没有有效的用户画像（AppData user-profile）。请提供企业简介 / 产品目录 / 官网资料，我会通过 MCP 写入画像后继续。"). The only permitted action is to ask for company materials so the Lead can run `mskit-trade-profile`; never auto-generate a profile from nothing.
 - Only after a valid profile exists in AppData may this skill proceed. This gate overrides the rest of this skill.
 
 ## Email display and signature status (hard rules)
@@ -23,7 +23,7 @@ Before writing any email body — including follow-ups, templates and public-mai
 
 **Signature status controls everything:**
 
-- `enabled: true` with non-empty `html`: the workbench appends the signature at send time. Write the body WITHOUT any signature block — no "Best regards" closing, no company/name/contact footer, no `<!--lqhd-signature-->` marker.
+- `enabled: true` with non-empty `html`: the workbench appends the signature at send time. Write the body WITHOUT any signature block — no "Best regards" closing, no company/name/contact footer, no `<!--mskit-signature-->` marker.
 - `enabled: false`, key absent, or empty `html`: **STOP**. Do not draft a body, do not write a manual signature, and do not call `send-email`. Show the red status line below and ask the user to enable the signature in the workbench settings. An email without a backend signature is no longer allowed.
 
 **Every drafted email must be displayed in the chat in full** — subject, recipient and the complete body, never a summary or a claim that it was written. Immediately after the letter, add exactly one signature status line:
@@ -43,7 +43,7 @@ Never invent a signature, never write a signature block manually, and never mere
 
 - Storage key: `email-templates` in the workbench `AppData`, value = array `[{ id, name, subject, body }]`, all four fields non-empty strings
 - **Variables**: only `%公司%` / `%联系人%` / `%国家%` are supported — the workbench mail editor auto-substitutes them (selected recipient name, customer company, customer country). `{{ }}` placeholders are **forbidden** and the backend rejects them with 400
-- Anything beyond those three variables (product details, hooks, certificates) must be written into the body text directly, or left for `lqhd-mail-agent` to personalize per customer at writing time — not as placeholders
+- Anything beyond those three variables (product details, hooks, certificates) must be written into the body text directly, or left for `mskit-trade-mail-agent` to personalize per customer at writing time — not as placeholders
 - `id` convention: `tpl-<stage>-<slug>`, e.g. `tpl-d0-strut`, `tpl-d2-followup`, `tpl-41-pricing`; reuse the existing id to overwrite, new id to add
 - `name` is human-readable, e.g. `D0 · 支吊架 / T-bolt 通用开发信`
 
@@ -107,8 +107,8 @@ Each template is one record in the backend array:
 
 - After substitution by mail-agent, verify the facts; do not fabricate customer information
 - Avoid spam trigger words and keep the length under control
-- Before sending, still follow `lqhd-mail-delivery`: MCP-only `send-email` with `dryRun: true` check, then `send-email` send — never read or create `config/`
-- The generated template is consumed by `lqhd-mail-agent` (which fetches templates **from the backend** via `get-app-data`) or by the user in the workbench mail editor's template picker
+- Before sending, still follow `mskit-trade-send`: MCP-only `send-email` with `dryRun: true` check, then `send-email` send — never read or create `config/`
+- The generated template is consumed by `mskit-trade-mail-agent` (which fetches templates **from the backend** via `get-app-data`) or by the user in the workbench mail editor's template picker
 
 ## Notes
 
