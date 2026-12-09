@@ -1,6 +1,7 @@
 ---
 name: lqhd-customer-report
 description: Produce an individual customer report for potential overseas trade customers. Verify company legitimacy, business status, product fit and market reputation from public sources, flag risks, and save the structured report under <country>/<company>公司报告.md in the project root. Use when the user asks to check, verify or investigate a foreign buyer or customer before outreach, or when an individual customer report needs to be generated.
+user-invocable: false
 ---
 
 # Customer Report

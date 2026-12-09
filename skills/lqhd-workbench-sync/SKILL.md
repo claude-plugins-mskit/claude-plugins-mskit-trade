@@ -1,6 +1,7 @@
 ---
 name: lqhd-workbench-sync
 description: Ingest client development results into the LQHD workbench (lqhd-mcp-server) with idempotency and data-quality guarantees. Covers country/client report ingestion, state and coordinate enrichment, new-country setup (config, boundaries, region names, ports) and read-only database audits. Use when the user asks to insert/upload/ingest reports or leads into the workbench, set up a new country, fix state/coordinates, or audit/check workbench data quality.
+user-invocable: false
 ---
 
 # Workbench Data Sync & Quality

@@ -1,6 +1,7 @@
 ---
 name: lqhd-customer-search
 description: Search and discover potential overseas trade customers by industry, target market, company size and purchasing behavior. Build structured, deduplicated and tiered buyer lead lists. Use when the user asks to find, source or expand overseas customer or buyer leads.
+user-invocable: false
 ---
 
 # Overseas Customer Lead Search

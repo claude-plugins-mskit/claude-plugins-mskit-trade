@@ -1,6 +1,7 @@
 ---
 name: lqhd-user-profile
 description: Build a structured profile of the USER'S OWN company (the seller/supplier) from the user's prompt, company introduction, product catalog and official website, and save it ONLY to the LQHD workbench AppData key user-profile via the upsert-app-data MCP tool. Never creates a local profile/ directory or profile/profile.md. Use when the user wants to generate or complete their own company profile.
+user-invocable: false
 ---
 
 # User Company Profile Building

@@ -1,6 +1,7 @@
 ---
 name: lqhd-mail-template
 description: Generate a reusable foreign trade email template and save it to the LQHD workbench backend (AppData key email-templates) via the upsert-app-data MCP tool; read templates back via get-app-data. Use when the user wants to create, update, list or fetch an email template, outreach template, follow-up template or a reusable email skeleton for customer development.
+user-invocable: false
 ---
 
 # Email Template Generation (Stored in the Workbench Backend)

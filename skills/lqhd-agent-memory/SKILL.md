@@ -1,6 +1,7 @@
 ---
 name: lqhd-agent-memory
 description: Read and write the LEAD AGENT'S OWN long-term memory in the LQHD workbench over MCP. Memory is a TOML document stored in the agent's own domain (lqhd-finder-team-lead); always read first, merge locally, then write the full document back. Never stores customer data, secrets or another agent's memory, and never uses local files. Use when durable facts, decisions, preferences or operating rules about this agent must survive across sessions.
+user-invocable: false
 ---
 # Agent Long-Term Memory (TOML, Own Domain)
 

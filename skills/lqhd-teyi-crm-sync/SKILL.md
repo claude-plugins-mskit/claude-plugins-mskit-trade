@@ -1,6 +1,7 @@
 ---
 name: lqhd-teyi-crm-sync
 description: Sync the Teyi CRM (https://et.topease.net) with the LQHD customer development loop using Qoder's Browser Agent. Operates the user's Microsoft Edge (connected browser with preserved login state) to open the site, enter the CRM, filter customers whose status is 已建档 (profiled), export them, hand the exported list to specialist subagents for background checks and workbench ingestion, then write results back in the CRM — status 已背调 for ingested customers and the 淘汰 label 无意向 for rejected ones. Use when the user asks to pull/export 已建档 customers from the Teyi CRM, background-check CRM customers, or sync CRM statuses (已背调 / 无意向) after processing.
+user-invocable: false
 ---
 
 # Teyi CRM Sync: Export 已建档 Customers → Background Check → Write Back Statuses

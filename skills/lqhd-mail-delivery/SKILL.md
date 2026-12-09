@@ -1,6 +1,7 @@
 ---
 name: lqhd-mail-delivery
 description: Send foreign trade outreach emails and handle follow-up through the LQHD workbench MCP tools only (send-email, get-mail-conversations, query-emails, mark-email). SMTP/IMAP settings live in workbench AppData smtp-settings; never read or create a local config/ directory. Use when the user wants to actually send emails, pre-check a send, or check/analyze bounces and replies.
+user-invocable: false
 ---
 
 # Email Sending and Follow-up (MCP-only)

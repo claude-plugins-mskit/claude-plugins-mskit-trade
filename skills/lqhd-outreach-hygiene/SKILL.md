@@ -1,6 +1,7 @@
 ---
 name: lqhd-outreach-hygiene
 description: Outreach data hygiene for foreign trade email campaigns — recipient filtering rules, MCP send-email dryRun pre-send checks without sending, post-send bounce scanning and status sync (EmailRecord BOUNCED + contact verification) via workbench MCP, and sent-mail verification via cached conversation reads. Never uses local config/ or direct SMTP/IMAP. Use when the user asks to check email validity, pre-check a send, scan/handle bounces, sync verification status, or decide who should (not) receive outreach.
+user-invocable: false
 ---
 
 # Outreach Hygiene: Verification, Bounce Governance & Recipient Filtering
