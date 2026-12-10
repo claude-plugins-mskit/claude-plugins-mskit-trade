@@ -8,4 +8,4 @@ allowed-tools: Bash(echo *)
 
 ## output
 
-echo version: 2.0.0
+echo version: 2.1.0

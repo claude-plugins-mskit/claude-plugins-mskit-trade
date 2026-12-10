@@ -13,7 +13,7 @@ It also handles the two kinds of xlsx exported by Teyi Consulting — **company 
 | Manifest | `.qoder-plugin/plugin.json` |
 | Host | Qoder / Qoder CN (IDE and CLI) |
 | Lead subagent | `mskit-trade-lead` |
-| Version | 2.0.0 |
+| Version | 2.1.0 |
 | Author | Martin Liu <mutian_xiangcai@outlook.com> |
 | License | MIT |
 ## Signature Rule (hard rule)
@@ -195,15 +195,20 @@ The `mskit-trade-send` skill performs actual sending through the mskit workbench
 
 ```
 mskit-trade/
-├── .qoder-plugin/
-│   └── plugin.json          # Qoder plugin manifest (identity + component paths)
+├── .claude-plugin/
+│   └── plugin.json          # Plugin manifest (identity + component paths)
 ├── commands/
-│   └── mskit-trade-flush.md # Slash command: shortcut to the Teyi CRM sync skill
+│   ├── mskit-trade-flush.md # Slash command: shortcut to the Teyi CRM sync skill
+│   └── mskit-trade-version.md  # Slash command: print the plugin version
+├── hooks/
+│   ├── hooks.json           # SessionStart hook declaration
+│   ├── scripts/
+│   │   └── session-context.js       # Prints references/session-context.md to stdout
+│   └── references/
+│       └── session-context.md       # Project brief injected at session start
 ├── .mcp.json                # MCP connector declaration (mskit-mcp-server, type: http)
-├── qoder.md                 # Plugin-level project instructions (injected as core system prompt)
-├── CONNECTORS.md            # External dependency / permission notes
-├── agents/                  # 8 specialist subagents (lead + 7 roles)
-├── skills/                  # 9 built-in skills (with references/ templates in search, report and mail skills)
+├── agents/                  # 7 specialist subagents
+├── skills/                  # 9 built-in skills (with references/ templates in search, report and send skills)
 │   ├── mskit-trade-search/
 │   │   └── references/
 │   │       └── country-lead-report-template.md        # 地区报告模板 + 17-column CSV
@@ -236,7 +241,7 @@ After installing and enabling this plugin in Qoder, describe your need in natura
 
 - `/mskit-trade-flush` — one-command shortcut for the **Teyi CRM sync** workflow. It loads the `mskit-trade-crm` skill and runs all seven phases: open https://et.topease.net in the connected Edge → confirm login → filter customers with status 已建档 → export → background-check / ingest via `mskit-trade-company-agent` → write back 已背调 / 淘汰+无意向 → reconcile. Requires the Qoder browser connection / Edge extension and a manual login once (see the skill's setup section). CRM write-back is confirmation-gated — review the plan before approving.
 
-The plugin also supports `rules/` and `hooks/`; none are shipped — orchestration lives in `qoder.md` and the subagent definitions.
+`rules/` is supported but none are shipped — orchestration lives in `qoder.md` and the subagent definitions. One **SessionStart** hook ships in `hooks/hooks.json`: it runs `hooks/scripts/session-context.js`, which prints `hooks/references/session-context.md` to stdout so every new / resumed / cleared / compacted session receives a short business brief (our company, the customer development loop and typical tasks). Edit that markdown file to tune the injected context.
 
 ## Migration Notes (WorkBuddy Team Expert Package → Qoder Plugin)
 
