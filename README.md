@@ -2,7 +2,7 @@
 
 A **Qoder plugin** that turns Qoder into a foreign trade customer development workspace. It bundles eight specialist subagents, nine skills, plugin-level instructions (`qoder.md`) and one MCP connector. Together they cover the full loop: our company profile → overseas lead mining → background investigation and buyer profiling → personalized four-part development letters → workbench ingestion with data-quality audits → follow-up cadence waves with bounce governance → client / regional intelligence reports.
 
-It also handles the two kinds of xlsx exported by Teyi Consulting — **company lists** (many companies + public corporate emails: background checks, fit notification, public-email outreach, workbench ingestion) and **contact lists** (one company + many contacts: pull company data from the workbench, insert contacts, write role-tailored letters). The two executors are chained into a pipeline through `mskit-mcp-server`.
+It also handles the two kinds of xlsx exported by Teyi Consulting — **company lists** (many companies + public corporate emails: background checks, fit notification, public-email outreach, workbench ingestion) and **contact lists** (one company + many contacts: pull company data from the workbench, insert contacts, write role-tailored letters). The two executors are chained into a pipeline through `mskit-mcp-trade`.
 
 ## Basic Information
 
@@ -14,7 +14,7 @@ It also handles the two kinds of xlsx exported by Teyi Consulting — **company 
 | Host | Qoder / Qoder CN (IDE and CLI) |
 | Lead subagent | `mskit-trade-lead` |
 | Version | 2.1.0 |
-| Author | Martin Liu <mutian_xiangcai@outlook.com> |
+| Author | Martin Liu <muyomuku@outlook.com> |
 | License | MIT |
 ## Signature Rule (hard rule)
 
@@ -26,7 +26,7 @@ Every drafted email MUST be displayed in the chat in full (subject, recipient, c
 1. **Package** — Qoder installs plugins from a directory or a `.zip`. For a zip, the **zip root must be the plugin root**: `.qoder-plugin/plugin.json` must sit directly at the top level, with no extra outer folder. Keep the package under 20 MB and exclude `.git/`, `.workbuddy/`, `.DS_Store`, `__pycache__/`, `node_modules/` and any file containing real credentials.
 2. **Install** — from the IDE use `/plugins install <path-or-zip>` (or the Extensions / Plugins browser → install from local directory); from the CLI use `qodercn plugins install <path-or-zip>`. For quick debugging, start Qoder with `--plugin-dir <path>` instead of installing.
 3. **Enable** — `/plugins enable mskit-trade` (CLI: `qodercn plugins enable mskit-trade`), then reload plugins / restart the client. Validate a package with `qodercn plugins validate <path>`.
-4. **Configure the connector** — `.mcp.json` declares `mskit-mcp-server` with a placeholder URL `http://localhost/mcp`. Start your mskit workbench server and point it at the real endpoint (edit the plugin's `.mcp.json` or override the same-named server in `~/.qoder-cn/settings.json` / `~/.qoder/settings.json`), then run `/mcp reload`. See [CONNECTORS.md](./CONNECTORS.md).
+4. **Configure the connector** — `.mcp.json` declares `mskit-mcp-trade` with a placeholder URL `http://localhost/mcp`. Start your mskit workbench server and point it at the real endpoint (edit the plugin's `.mcp.json` or override the same-named server in `~/.qoder-cn/settings.json` / `~/.qoder/settings.json`), then run `/mcp reload`. See [CONNECTORS.md](./CONNECTORS.md).
 5. **Prerequisites** — a valid **user company profile** is mandatory and must exist in workbench AppData `user-profile` (MCP-only; no local `profile/` fallback); without it the plugin refuses to work. Also required: the workbench MCP endpoint (for ingestion, profile/template reads, email sending and follow-up), with SMTP settings configured in the workbench settings page; Python (`openpyxl` / `pandas`) or the Qoder Excel plugin for reading Teyi xlsx. See [CONNECTORS.md](./CONNECTORS.md) for the full dependency list.
 
 > Qoder CN uses `~/.qoder-cn/` for user-level configuration; the international build uses `~/.qoder/`. Subagents can also be placed manually at `<project>/.qoder/agents/` or `~/.qoder-cn/agents/` if you only need the roles without installing the plugin.
@@ -54,8 +54,8 @@ The plugin has a hard gate in `qoder.md`, the Lead subagent, every specialist su
 | Outreach Writer | `mskit-trade-mail-agent` | Personalized development letters and follow-up sequences - English only |
 | Regional Client Explorer | `mskit-trade-scout-agent` | Search / refresh overseas buyer leads by industry, region and size |
 | Client Background Reporter | `mskit-trade-report-agent` | Background checks, buyer profiles, priority scoring, client / regional sourcing reports |
-| Teyi Company List Executive | `mskit-trade-company-agent` | Teyi xlsx **company lists**: background-check each company, notify whether they qualify, send letters to public emails, insert company data into `mskit-mcp-server` |
-| Teyi Contact List Executive | `mskit-trade-contact-agent` | Teyi xlsx **contact lists**: pull company records / public emails from `mskit-mcp-server`, insert contacts, write role-tailored letters, send when requested |
+| Teyi Company List Executive | `mskit-trade-company-agent` | Teyi xlsx **company lists**: background-check each company, notify whether they qualify, send letters to public emails, insert company data into `mskit-mcp-trade` |
+| Teyi Contact List Executive | `mskit-trade-contact-agent` | Teyi xlsx **contact lists**: pull company records / public emails from `mskit-mcp-trade`, insert contacts, write role-tailored letters, send when requested |
 | Workbench Data Officer | `mskit-trade-workbench-agent` | Idempotent ingestion, state/coordinate enrichment, new-country setup, report registration, read-only audits |
 | Follow-up Cadence Manager | `mskit-trade-followup-agent` | Email history, due-list decisions (D0 → D+2 → 4.x), stage-appropriate follow-ups, bounce governance, devStatus advancement |
 
@@ -85,7 +85,7 @@ Step 3  Customer scoring — mskit-trade-report-agent: match score (0–100) + c
    ↓
 Step 4  Write development letters — mskit-trade-mail-agent: fixed four-paragraph format
    ↓
-Step 5  Inject into workbench — orchestrating agent calls MCP mskit-mcp-server
+Step 5  Inject into workbench — orchestrating agent calls MCP mskit-mcp-trade
 ```
 
 ### Customer Scoring Criteria
@@ -134,7 +134,7 @@ Both types are written under their country directory in the **user's current wor
 
 ### Teyi Spreadsheet Processing (Identify the Type First, Then Route)
 
-Teyi Consulting xlsx files share 36 columns but come in two content types. The **orchestrating agent first reads the sheet to determine the type** (Python openpyxl/pandas via Bash, or the Qoder Excel plugin) before routing; the two executors are chained via `mskit-mcp-server`:
+Teyi Consulting xlsx files share 36 columns but come in two content types. The **orchestrating agent first reads the sheet to determine the type** (Python openpyxl/pandas via Bash, or the Qoder Excel plugin) before routing; the two executors are chained via `mskit-mcp-trade`:
 
 | Sheet Type | Determination Basis | Executor |
 |---------|---------|--------|
@@ -147,11 +147,11 @@ Teyi Consulting xlsx files share 36 columns but come in two content types. The *
 3. **Generate a report for every remaining company** via `mskit-trade-report` (entity/operations/trade/reputation/risks); archive under `<country>/` and register in `<country>/companies.json` (one registry per country); ask the user before regenerating an existing report
 4. **Notify whether they qualify**: qualified / partially qualified / not qualified + match score (0–100) + risk warnings — notify regardless of outcome, flag unqualified cases prominently
 5. **Letters to public emails (confirmation-gated)**: show the four-paragraph letters for review; only after explicit confirmation call `mskit-trade-send` to run `send-email` dryRun then `send-email`; then check and analyze bounces
-6. **Insert into the workbench**: company info / domain / country / background check / match score / public email / letter → `mskit-mcp-server`
+6. **Insert into the workbench**: company info / domain / country / background check / match score / public email / letter → `mskit-mcp-trade`
 
 **Type B · Contact List Executor**:
 1. Read **columns S–AJ** (contact information; one company + multiple contacts), classifying contacts into real-name / generic email / no email / questionable
-2. **Pull from the workbench**: company record, public email list and already-stored contacts (dedup baseline) from `mskit-mcp-server`. **Backend-missing fallback** (only after the workbench existence check confirmed the company is NOT in the DB): first generate a customer report via `mskit-trade-report` (archived under `<country>/`, registered in `<country>/companies.json`); ingest automatically on High credibility, otherwise list doubts and ingest only after user confirmation; if the MCP pull itself fails, state so truthfully, fall back to minimal use of sheet fields, never fabricate background-check data
+2. **Pull from the workbench**: company record, public email list and already-stored contacts (dedup baseline) from `mskit-mcp-trade`. **Backend-missing fallback** (only after the workbench existence check confirmed the company is NOT in the DB): first generate a customer report via `mskit-trade-report` (archived under `<country>/`, registered in `<country>/companies.json`); ingest automatically on High credibility, otherwise list doubts and ingest only after user confirmation; if the MCP pull itself fails, state so truthfully, fall back to minimal use of sheet fields, never fabricate background-check data
 3. **Deduplicate and insert contacts**: match by normalized email (or name + role when email is missing), insert only new contacts, report duplicates
 4. **Role-tailored letters**: decision-makers get strategic ROI, store managers end-point sell-through, sales staff selling points and quotation support, finance staff costs and terms; one letter per real-name contact (`email-<contact>.md`), one shared letter for generic emails (`email-general.md`), no-email contacts flagged separately; four-paragraph letters written to `<working directory>/<country-code>/emails/<company-id>/`
 5. **Send only after user confirmation**: show letters first; when explicitly confirmed, call `mskit-trade-send` to run `send-email` dryRun before sending, avoid duplicate sends to public emails, check and analyze bounces
@@ -164,7 +164,7 @@ The main agent dispatches each specialist with the Agent tool using its `name` f
 
 ## MCP Service
 
-`mskit-mcp-server` is declared in the plugin root `.mcp.json` (`type: http`) and referenced by `mcpServers` in `plugin.json`. It serves five purposes:
+`mskit-mcp-trade` is declared in the plugin root `.mcp.json` (`type: http`) and referenced by `mcpServers` in `plugin.json`. It serves five purposes:
 
 1. **Workflow A Step 5**: inject leads / scores / letters / profile summary into the workbench
 2. **Teyi Company List Executor**: insert background-checked company data
@@ -206,7 +206,7 @@ mskit-trade/
 │   │   └── session-context.js       # Prints references/session-context.md to stdout
 │   └── references/
 │       └── session-context.md       # Project brief injected at session start
-├── .mcp.json                # MCP connector declaration (mskit-mcp-server, type: http)
+├── .mcp.json                # MCP connector declaration (mskit-mcp-trade, type: http)
 ├── agents/                  # 7 specialist subagents
 ├── skills/                  # 9 built-in skills (with references/ templates in search, report and send skills)
 │   ├── mskit-trade-search/

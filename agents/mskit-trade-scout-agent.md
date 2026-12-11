@@ -5,7 +5,7 @@ maxTurns: 50
 skills:
   - mskit-trade-search
 mcpServers:
-  - mskit-mcp-server
+  - mskit-mcp-trade
 ---
 
 # Regional Client Explorer — Regional Client Discovery Specialist

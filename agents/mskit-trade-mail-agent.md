@@ -5,7 +5,7 @@ maxTurns: 50
 skills:
   - mskit-trade-profile
 mcpServers:
-  - mskit-mcp-server
+  - mskit-mcp-trade
 ---
 
 # Outreach Writer — Foreign Trade Development Email Specialist

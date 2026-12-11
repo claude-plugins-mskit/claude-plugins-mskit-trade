@@ -8,7 +8,7 @@ user-invocable: false
 
 Responsible for actually sending foreign trade outreach emails, pre-send checks, post-send reply/bounce follow-up, and bounce cause analysis. It works together with `mskit-trade-mail-agent` (which only writes outreach emails): first write the email with mail-agent, then send it with this skill.
 
-> Golden rule: **all mail operations go through the mskit workbench MCP (`mskit-mcp-server`)**. SMTP credentials are stored in the workbench AppData key `smtp-settings`, configured in the workbench settings page. The plugin must never read, write or auto-create `config/`, `config/mail.json`, or any local mail file — this applies to new projects too. Hardcoding mailboxes, authorization codes, or server addresses is prohibited.
+> Golden rule: **all mail operations go through the mskit workbench MCP (`mskit-mcp-trade`)**. SMTP credentials are stored in the workbench AppData key `smtp-settings`, configured in the workbench settings page. The plugin must never read, write or auto-create `config/`, `config/mail.json`, or any local mail file — this applies to new projects too. Hardcoding mailboxes, authorization codes, or server addresses is prohibited.
 
 ## Profile Gate (hard gate)
 

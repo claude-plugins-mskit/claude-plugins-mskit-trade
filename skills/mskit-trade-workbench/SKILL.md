@@ -1,12 +1,12 @@
 ---
 name: mskit-trade-workbench
-description: Ingest client development results into the mskit workbench (mskit-mcp-server) with idempotency and data-quality guarantees. Covers country/client report ingestion, state and coordinate enrichment, new-country setup (config, boundaries, region names, ports) and read-only database audits. Use when the user asks to insert/upload/ingest reports or leads into the workbench, set up a new country, fix state/coordinates, or audit/check workbench data quality.
+description: Ingest client development results into the mskit workbench (mskit-mcp-trade) with idempotency and data-quality guarantees. Covers country/client report ingestion, state and coordinate enrichment, new-country setup (config, boundaries, region names, ports) and read-only database audits. Use when the user asks to insert/upload/ingest reports or leads into the workbench, set up a new country, fix state/coordinates, or audit/check workbench data quality.
 user-invocable: false
 ---
 
 # Workbench Data Sync & Quality
 
-Responsible for the **data side** of the mskit client development loop: ingesting leads, scores and reports into the workbench (`mskit-mcp-server`), enriching them (state, coordinates), setting up new countries end-to-end, and running read-only audits to guarantee data quality. It works together with `mskit-trade-report-agent` (which produces the reports) and `mskit-trade-send` (which handles the sending side); this skill never sends emails.
+Responsible for the **data side** of the mskit client development loop: ingesting leads, scores and reports into the workbench (`mskit-mcp-trade`), enriching them (state, coordinates), setting up new countries end-to-end, and running read-only audits to guarantee data quality. It works together with `mskit-trade-report-agent` (which produces the reports) and `mskit-trade-send` (which handles the sending side); this skill never sends emails.
 
 > Golden rules: **idempotency first** (re-running an ingestion must never create duplicates), **honest reporting** (a failed insert/pull is reported as a failure, never fabricated), and **write through MCP tools** (do not hand-write SQL or one-off scripts when a tool exists).
 
@@ -19,7 +19,7 @@ Before doing any work in this skill, verify the user's own company profile **onl
 
 ## 1. Know the Workbench Toolset
 
-`mskit-mcp-server` exposes ~21 tools. Identify exact names from the runtime schema; by purpose they are:
+`mskit-mcp-trade` exposes ~21 tools. Identify exact names from the runtime schema; by purpose they are:
 
 | Purpose | Tools (runtime names may differ slightly) |
 |---------|-------------------------------------------|
