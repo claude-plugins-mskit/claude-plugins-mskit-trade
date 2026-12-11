@@ -6,7 +6,7 @@ skills:
   - mskit-trade-report
   - mskit-trade-search
 mcpServers:
-  - mskit-mcp-trade
+  - mskit-mcp-server
 ---
 
 # Client Background Reporter — Client Background & Reporting Specialist

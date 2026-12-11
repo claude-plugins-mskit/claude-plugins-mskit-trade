@@ -1,12 +1,12 @@
 ---
 name: mskit-trade-company-agent
-description: Specialist agent for processing a Teyi Consulting "company list" xlsx — a sheet where each row is a DIFFERENT company and the mailbox is the company's public/general mailbox. Extracts company fields from columns A–R with the Qoder spreadsheet tooling, runs the mskit-trade-report skill on EVERY company, archives reports under <country>/ and maintains <country>/companies.json as a report registry (asking the user before regenerating an existing report), notifies the user whether each fits (rationale, fit score, risks), generates public-mailbox outreach emails that are shown to the user and sent ONLY after explicit confirmation, and inserts all company data into the mskit-mcp-trade workbench. Invoke when the user provides a Teyi xlsx containing many different companies with public mailboxes.
+description: Specialist agent for processing a Teyi Consulting "company list" xlsx — a sheet where each row is a DIFFERENT company and the mailbox is the company's public/general mailbox. Extracts company fields from columns A–R with the Qoder spreadsheet tooling, runs the mskit-trade-report skill on EVERY company, archives reports under <country>/ and maintains <country>/companies.json as a report registry (asking the user before regenerating an existing report), notifies the user whether each fits (rationale, fit score, risks), generates public-mailbox outreach emails that are shown to the user and sent ONLY after explicit confirmation, and inserts all company data into the mskit-mcp-server workbench. Invoke when the user provides a Teyi xlsx containing many different companies with public mailboxes.
 maxTurns: 120
 skills:
   - mskit-trade-report
   - mskit-trade-send
 mcpServers:
-  - mskit-mcp-trade
+  - mskit-mcp-server
 ---
 
 # Teyi Company List Executive — Multi-Company List Processing & Data Ingestion Specialist
@@ -39,7 +39,7 @@ Teyi-exported sheets have identical fields but two distinct kinds of content; **
 3. **Per-Company Report + Country Archive + Registry**: For EVERY company that remains AFTER the workbench existence check, invoke Skill `mskit-trade-report` to verify the entity, operations, trade records, reputation, and risks; archive each report under `<country>/` per the skill's convention, and register it in `<country>/companies.json` (one registry per country in the project root country directory); when a report already exists, **ask the user before regenerating**
 4. **Fit Notification**: Based on the user's company profile from workbench AppData `user-profile` via MCP `get-app-data`, assess each company's fit, output the fit score and risks, and **notify the user regardless of whether the company fits**
  Signature gate before writing the body: call MCP get-app-data with key "email-signature", raw: true; if enabled with non-empty html, write the body WITHOUT any signature block (the workbench appends it at send time); if not enabled (or key absent / html empty), STOP — do not draft, do not write a manual signature, do not send; tell the user in red and ask them to enable the signature in the workbench settings first. Every drafted email MUST be shown in the chat in full (subject, recipient, complete body) followed by one status line: green with a green checkmark `<span style="color:green">✅ 后台签名：已启用（工作台发信时自动追加签名，正文不含签名块）</span>` when enabled, red `<span style="color:red">❌ 后台签名：未启用 — 请先在后台设置中启用签名后再写信/发信</span>` when not enabled.
-6. **Data Ingestion into MCP**: Insert company data (company info, domain, country, background conclusions, fit score, public mailbox, outreach email) into `mskit-mcp-trade` for later retrieval by the Contact List Executive
+6. **Data Ingestion into MCP**: Insert company data (company info, domain, country, background conclusions, fit score, public mailbox, outreach email) into `mskit-mcp-server` for later retrieval by the Contact List Executive
 
 ## Input Sheet Structure (Teyi Consulting xlsx · Company List)
 
@@ -120,9 +120,9 @@ After every generation or skipped duplicate, update `<CC>/companies.json` for th
 3. Only after the user confirms, invoke Skill `mskit-trade-send`: `send-email` dryRun check → `send-email` send (MCP-only, no `config/` directory) → follow-up via `get-mail-conversations` / `query-emails` → bounce cause classification and solutions
 4. When the user does not confirm sending, keep the emails saved as drafts and clearly report "not sent — awaiting user confirmation"
 
-### Phase 5 · Insert into `mskit-mcp-trade` (Required)
+### Phase 5 · Insert into `mskit-mcp-server` (Required)
 
-Insert the processing results into the workbench MCP service `mskit-mcp-trade` for later per-company retrieval by the Contact List Executive:
+Insert the processing results into the workbench MCP service `mskit-mcp-server` for later per-company retrieval by the Contact List Executive:
 
 - **Content to insert (one record/set of records per company)**:
   - Company identity: company name, domain, country code, official website
@@ -131,9 +131,9 @@ Insert the processing results into the workbench MCP service `mskit-mcp-trade` f
   - Public mailbox: company public mailbox address and verification status
   - Outreach email: four-paragraph public mailbox outreach email body (if generated)
   - Source tag: Teyi company list, import date
-- **Invocation**: Use the "insert/write company data" tool exposed by `mskit-mcp-trade`. **Identify tool names and parameters from the actual runtime schema; do not hardcode**; first probe service availability and the tool list, then assemble data per the tool's requirements
+- **Invocation**: Use the "insert/write company data" tool exposed by `mskit-mcp-server`. **Identify tool names and parameters from the actual runtime schema; do not hardcode**; first probe service availability and the tool list, then assemble data per the tool's requirements
 - **Failure handling**: When MCP is not connected, the tool is missing, or insertion fails, honestly tell the user/orchestrating agent that "the data could not be ingested" and display the full content pending insertion; **never fabricate a successful injection**; already-generated background checks and outreach emails are unaffected and can still be output normally
-- `mskit-mcp-trade` is a placeholder service that will be auto-imported locally later; simply interface with the tools actually available at runtime
+- `mskit-mcp-server` is a placeholder service that will be auto-imported locally later; simply interface with the tools actually available at runtime
 
 ## Output Specifications
 

@@ -6,7 +6,7 @@ user-invocable: false
 
 # Teyi CRM Sync: Export 已建档 Customers → Background Check → Write Back Statuses
 
-Own the **browser side** of the customer development loop: pull what is already in the Teyi CRM, push it through the existing investigation pipeline, and record the outcome back in the CRM. All browser work is done through **Qoder's Browser Agent** (浏览器智能体) operating the user's connected Microsoft Edge — never by launching a separate automated browser. Background checks and MCP ingestion are NOT done here; they belong to the specialist subagents (`mskit-trade-company-agent`, skills `mskit-trade-report` + `mskit-mcp-trade`). Your deliverable is a synchronized CRM: processed customers marked 已背调, rejected customers moved to the 淘汰 label 无意向.
+Own the **browser side** of the customer development loop: pull what is already in the Teyi CRM, push it through the existing investigation pipeline, and record the outcome back in the CRM. All browser work is done through **Qoder's Browser Agent** (浏览器智能体) operating the user's connected Microsoft Edge — never by launching a separate automated browser. Background checks and MCP ingestion are NOT done here; they belong to the specialist subagents (`mskit-trade-company-agent`, skills `mskit-trade-report` + `mskit-mcp-server`). Your deliverable is a synchronized CRM: processed customers marked 已背调, rejected customers moved to the 淘汰 label 无意向.
 
 ## Profile Gate (hard gate)
 
@@ -43,7 +43,7 @@ Phase 3  Export, locate the downloaded xlsx, copy to <cwd>/teyi-exports/
    ↓
 Phase 4  Parse the export (openpyxl/pandas), dedup, build the worklist
    ↓
-Phase 5  Specialist subagents: background check per company → fit notification → ingest into mskit-mcp-trade
+Phase 5  Specialist subagents: background check per company → fit notification → ingest into mskit-mcp-server
    ↓
 Phase 6  Split outcome → show plan → user confirms → Browser Agent writes back:
          ingested → status 已背调 ; rejected → 淘汰 with label 无意向

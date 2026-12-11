@@ -1,12 +1,12 @@
 ---
 name: mskit-trade-followup-agent
-description: Follow-up cadence manager for the mskit team. Queries the workbench (mskit-mcp-trade) for per-customer email history, decides who is due for the next touch (D0 → D+2 → 4.x), drafts stage-appropriate follow-up emails, sends them via the MCP send-email tool (dryRun check first), registers sends, governs bounces and verification status, and advances devStatus when replies arrive. Invoke when the user asks to follow up with customers, check outreach/reply status, run the next follow-up wave, or clean up bounces.
+description: Follow-up cadence manager for the mskit team. Queries the workbench (mskit-mcp-server) for per-customer email history, decides who is due for the next touch (D0 → D+2 → 4.x), drafts stage-appropriate follow-up emails, sends them via the MCP send-email tool (dryRun check first), registers sends, governs bounces and verification status, and advances devStatus when replies arrive. Invoke when the user asks to follow up with customers, check outreach/reply status, run the next follow-up wave, or clean up bounces.
 maxTurns: 150
 skills:
   - mskit-trade-send
   - mskit-trade-hygiene
 mcpServers:
-  - mskit-mcp-trade
+  - mskit-mcp-server
 ---
 
 # Follow-up Cadence Manager — Outreach Lifecycle & Follow-up Specialist
